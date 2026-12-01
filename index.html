@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benan · Taşıt ve ürün tasarımı portfolyosu</title>
+<meta name="description" content="Autodesk Fusion ile modellenmiş sedan, yolcu uçağı, eVTOL hava taksisi ve metro vagonu projeleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --studio:#E7E7E9;      /* render fonuyla aynı stüdyo grisi */
+    --paper:#F3F3F4;
+    --graphite:#1D1F22;
+    --steel:#646A73;
+    --rule:#C9CBD0;
+    --livery:#1F3A9E;      /* uçak kuyruğundaki lacivert */
+    --measure:#B4221B;     /* ölçü çizgisi kırmızısı */
+    --max:1320px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--studio);color:var(--graphite);
+       font-family:"Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;
+       font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--livery);outline-offset:3px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(231,231,233,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:24px}
+  .mark{font-weight:700;font-variation-settings:"wdth" 125;letter-spacing:-.01em;text-decoration:none;font-size:18px}
+  nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0;padding:0;font-size:15px}
+  nav a{text-decoration:none;color:var(--steel)}
+  nav a:hover{color:var(--graphite)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden}
+  .hero-text{position:relative;z-index:1;padding-top:clamp(40px,7vw,96px)}
+  .hero img{width:100%;aspect-ratio:1600/965;object-fit:cover;margin-top:clamp(-140px,-9vw,-20px)}
+  .hero h1{margin:0;font-weight:800;font-variation-settings:"wdth" 62;
+           font-size:clamp(52px,10.5vw,168px);line-height:.86;letter-spacing:-.02em;max-width:none}
+  .hero p{margin:18px 0 0;max-width:44ch;color:var(--steel);font-size:clamp(15px,1.4vw,19px)}
+
+  /* project index */
+  .index{padding:clamp(56px,9vw,120px) 0 24px}
+  .index h2,.about h2{font-size:15px;font-weight:600;color:var(--steel);margin:0 0 18px}
+  .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--graphite)}
+  .rows a{display:grid;grid-template-columns:1.4fr 1fr auto;gap:16px;align-items:baseline;
+          padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+  .rows .t{font-size:clamp(26px,3.6vw,46px);font-weight:700;font-variation-settings:"wdth" 75;line-height:1}
+  .rows .c{color:var(--steel)}
+  .rows .m{font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 112;font-weight:500}
+  .rows a:hover .t{color:var(--livery)}
+
+  /* project */
+  section.project{padding:clamp(72px,10vw,140px) 0 0}
+  .p-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+  .p-head h2{margin:0;font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(46px,7.5vw,112px);line-height:.9;letter-spacing:-.015em}
+  .p-head .lede{margin:18px 0 0;max-width:58ch}
+  dl.spec{margin:0;display:grid;grid-template-columns:auto 1fr;border-top:1px solid var(--graphite)}
+  dl.spec dt,dl.spec dd{margin:0;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+  dl.spec dt{color:var(--steel);padding-right:24px}
+  dl.spec dd{font-variant-numeric:tabular-nums}
+
+  figure{margin:0}
+  .shot{cursor:zoom-in;background:var(--studio);border:0;padding:0;display:block;width:100%}
+  figcaption{font-size:14px;color:var(--steel);padding:10px 0 0}
+
+  /* measured side profile */
+
+  .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.4vw,18px);margin-top:clamp(10px,1.4vw,18px)}
+  .g-wide{grid-column:span 6}
+  .g-half{grid-column:span 3}
+  .g-third{grid-column:span 2}
+  .g-half .shot img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .process{margin-top:clamp(36px,5vw,64px)}
+  .process h3{font-size:15px;font-weight:600;margin:0 0 4px}
+  .process p{margin:0 0 16px;color:var(--steel);font-size:15px;max-width:62ch}
+  .notice{margin-top:14px;font-size:14px;color:var(--steel)}
+
+  /* about */
+  .about{padding:clamp(80px,11vw,150px) 0 clamp(56px,8vw,96px)}
+  .about .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);border-top:1px solid var(--graphite);padding-top:28px}
+  .about p{margin:0 0 14px;max-width:60ch}
+  .contact a{display:block;font-size:clamp(20px,2.2vw,28px);font-weight:600;font-variation-settings:"wdth" 88;text-decoration:none;padding:6px 0;border-bottom:1px solid var(--rule)}
+  .contact a:hover{color:var(--livery)}
+  .kp-h{font-size:15px;font-weight:600;color:var(--steel);margin:28px 0 8px}
+  .kp{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--rule)}
+  .kp li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:16px}
+  footer{padding:24px 0 40px;font-size:13px;color:var(--steel);border-top:1px solid var(--rule)}
+
+  /* lightbox */
+  dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+  dialog::backdrop{background:rgba(29,31,34,.92)}
+  dialog img{max-width:96vw;max-height:86vh;width:auto}
+  dialog p{color:#E7E7E9;margin:10px 0 0;font-size:14px}
+  dialog button{position:fixed;top:16px;right:20px;background:none;border:1px solid #9aa0a8;color:#E7E7E9;font:inherit;padding:6px 14px;cursor:pointer}
+
+  @media (max-width:860px){
+    .p-head,.about .cols{grid-template-columns:1fr}
+    .rows a{grid-template-columns:1fr auto}
+    .rows .c{display:none}
+    .g-half,.g-third{grid-column:span 6}
+    nav ul{gap:14px;font-size:14px}
+    nav li.opt{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#">Benan</a>
+    <nav aria-label="Projeler">
+      <ul>
+        <li><a href="#sedan">Sedan</a></li>
+        <li><a href="#ucak">Uçak</a></li>
+        <li><a href="#evtol">eVTOL</a></li>
+        <li><a href="#metro">Metro</a></li>
+        <li class="opt"><a href="#hakkimda">Hakkımda</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-text">
+      <h1>Taşıt tasarımı</h1>
+      <p>Gerçek ölçülerle modellenmiş bir sedan, bir yolcu uçağı, bir eVTOL hava taksisi ve bir metro vagonu. Tüm modeller Autodesk Fusion'da hazırlandı ve render alındı.</p>
+    </div>
+    <img src="sedan-on-3-4.jpg" alt="Gümüş sedanın ön üç çeyrek stüdyo render'ı" width="1600" height="955" fetchpriority="high">
+  </div>
+
+  <div class="wrap">
+    <section class="index" aria-labelledby="idx">
+      <h2 id="idx">Projeler</h2>
+      <ul class="rows">
+        <li><a href="#sedan"><span class="t">Sedan</span><span class="c">Otomotiv, D segmenti</span><span class="m">5,0 m</span></a></li>
+        <li><a href="#ucak"><span class="t">Yolcu uçağı</span><span class="c">Havacılık, dar gövde</span><span class="m">37,6 m</span></a></li>
+        <li><a href="#evtol"><span class="t">eVTOL hava taksisi</span><span class="c">Kentsel hava ulaşımı</span><span class="m">8,2 m</span></a></li>
+        <li><a href="#metro"><span class="t">Metro vagonu</span><span class="c">Raylı sistem, yer altı</span><span class="m">22,0 m</span></a></li>
+      </ul>
+    </section>
+
+    <section class="project" id="sedan" aria-labelledby="h-sedan">
+      <div class="p-head">
+        <div>
+          <h2 id="h-sedan">Sedan</h2>
+          <p class="lede">Dört kapılı bir sedan. Kaporta; yan profil, üstten plan ve önden kesit eğrilerinin kesişiminden tek parça olarak çıkarıldı. Izgara, farlar, şerit stop lambası, difüzör, kapı çizgileri ve kolları gövdeden oyularak ayrıldı. Yan aynalar cam köşesindeki üçgen tabana oturuyor; jantlarda fren diski ve kırmızı kaliper görünüyor.</p>
+        </div>
+        <dl class="spec"><dt>Dış ölçüler</dt><dd>5020 × 2080 × 1520 mm (aynalar dahil)</dd><dt>Dingil mesafesi</dt><dd>2850 mm</dd><dt>Jant</dt><dd>10 delikli, fren diski ve kaliperli</dd><dt>Parça sayısı</dt><dd>55 gövde, 2 bileşen</dd><dt>Boya</dt><dd>Gümüş metalik, siyah tavan</dd></dl>
+      </div>
+      <figure class="g-wide"><button class="shot" data-cap="Yan profil"><img src="sedan-yan-profil.jpg" alt="Gümüş sedanın yan profil render'ı" width="1195" height="460" loading="lazy"></button><figcaption>Yan profil</figcaption></figure>
+      <div class="grid">
+        <figure class="g-half"><button class="shot" data-cap="Arka üç çeyrek: şerit stop lambası ve çift egzoz"><img src="sedan-arka-3-4.jpg" alt="Sedanın arka üç çeyrek render'ı" width="1600" height="900" loading="lazy"></button><figcaption>Arka üç çeyrek: şerit stop lambası ve çift egzoz</figcaption></figure><figure class="g-half"><button class="shot" data-cap="Jant, fren diski ve kaliper"><img src="sedan-jant.jpg" alt="Ön jant ve fren kaliperinin yakın plan render'ı" width="1600" height="964" loading="lazy"></button><figcaption>Jant, fren diski ve kaliper</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="project" id="ucak" aria-labelledby="h-ucak">
+      <div class="p-head">
+        <div>
+          <h2 id="h-ucak">Yolcu uçağı</h2>
+          <p class="lede">Dar gövdeli bir yolcu uçağı. Kanat ve kuyruk yüzeyleri airfoil kesitlerinden loft edildi. Flap, aileron, dümen ve irtifa dümenleri gerçek menteşe hatlarından ayrıldı; kanadın altında flap ray kaportaları, gövdenin altında kanat-gövde kaportası var. Turbofan motorlarda 22 fan kanadı modellendi; kargo kapıları, iniş takımı kapakları, antenler, seyir fenerleri ve pitot tüpleri de modelde.</p>
+        </div>
+        <dl class="spec"><dt>Gövde uzunluğu</dt><dd>37,6 m</dd><dt>Kanat açıklığı</dt><dd>34,2 m</dd><dt>Kuyruk yüksekliği</dt><dd>11,8 m</dd><dt>Gövde çapı</dt><dd>3,95 m</dd><dt>Parça sayısı</dt><dd>218 gövde, 5 bileşen</dd><dt>Malzemeler</dt><dd>Alüminyum 6061, cam, kauçuk</dd></dl>
+      </div>
+      <figure class="g-wide"><button class="shot" data-cap="Yan profil"><img src="ucak-yan-profil.jpg" alt="Yolcu uçağının yan profil render'ı" width="1420" height="508" loading="lazy"></button><figcaption>Yan profil</figcaption></figure>
+      <div class="grid">
+        <figure class="g-half"><button class="shot" data-cap="Ön üç çeyrek"><img src="ucak-on-3-4.jpg" alt="Yolcu uçağının ön üç çeyrek render'ı" width="1600" height="964" loading="lazy"></button><figcaption>Ön üç çeyrek</figcaption></figure><figure class="g-half"><button class="shot" data-cap="Üstten arka: flap ve aileron ayrımları"><img src="ucak-ust-arka.jpg" alt="Yolcu uçağının üstten arka render'ı" width="1285" height="722" loading="lazy"></button><figcaption>Üstten arka: flap ve aileron ayrımları</figcaption></figure><figure class="g-wide"><button class="shot" data-cap="Turbofan motor: 22 fan kanadı ve flap ray kaportaları"><img src="ucak-motor.jpg" alt="Yolcu uçağının motoru ve kanat altının yakın plan render'ı" width="1600" height="964" loading="lazy"></button><figcaption>Turbofan motor: 22 fan kanadı ve flap ray kaportaları</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="project" id="evtol" aria-labelledby="h-evtol">
+      <div class="p-head">
+        <div>
+          <h2 id="h-evtol">eVTOL hava taksisi</h2>
+          <p class="lede">Şehir içi yolculuk için elektrikli, dikey kalkış yapabilen bir hava taksisi. Kanat ve kuyruk üzerindeki nasellerde çok kanatlı rotorlar var; kabin geniş bir kanopi camıyla kaplı. Bu projede karmaşıklık, çok sayıda tekrar eden parçanın (rotor, nasel, iniş takımı) tek bir parametrik düzenle yerleştirilmesinden geliyor.</p>
+        </div>
+        <dl class="spec"><dt>Uzunluk</dt><dd>8,2 m</dd><dt>Kanat açıklığı</dt><dd>12,1 m</dd><dt>Yükseklik</dt><dd>3,96 m</dd><dt>Parça sayısı</dt><dd>109 gövde</dd><dt>Malzemeler</dt><dd>Alüminyum, kompozit, cam</dd></dl>
+      </div>
+      <figure class="g-wide"><button class="shot" data-cap="Ön üç çeyrek"><img src="evtol-on-3-4.jpg" alt="eVTOL hava taksisinin ön üç çeyrek render'ı" width="1319" height="742" loading="lazy"></button><figcaption>Ön üç çeyrek</figcaption></figure>
+      <div class="grid">
+        <figure class="g-half"><button class="shot" data-cap="Yan profil"><img src="evtol-yan-profil.jpg" alt="eVTOL hava taksisinin yan profil render'ı" width="1324" height="602" loading="lazy"></button><figcaption>Yan profil</figcaption></figure><figure class="g-half"><button class="shot" data-cap="Üstten arka: rotor düzeni"><img src="evtol-ust-arka.jpg" alt="eVTOL hava taksisinin üstten arka render'ı" width="1463" height="823" loading="lazy"></button><figcaption>Üstten arka: rotor düzeni</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="project" id="metro" aria-labelledby="h-metro">
+      <div class="p-head">
+        <div>
+          <h2 id="h-metro">Metro vagonu</h2>
+          <p class="lede">Yuvarlak kesitli bir yer altı tünelinde, iki bojili bir metro vagonu. Bojilerde hava yayları ve helezon yaylar var. Tünel kaplaması segment derzli; içinde ray yatağı, izolatörlü üçüncü ray, yürüme yolu, korkuluk ve aydınlatma bulunuyor. Kesit, vagonu tünelin içinde gösterecek şekilde bir yanı açık bırakıldı.</p>
+        </div>
+        <dl class="spec"><dt>Vagon ölçüleri</dt><dd>22,0 × 2,9 × 3,75 m</dd><dt>Tekerlek çapı</dt><dd>840 mm</dd><dt>Ray açıklığı</dt><dd>1435 mm</dd><dt>Tünel iç çapı</dt><dd>5,7 m</dd><dt>Parça sayısı</dt><dd>99 gövde, 3 bileşen</dd><dt>Malzemeler</dt><dd>Alüminyum 6061, çelik, cam, kauçuk</dd></dl>
+      </div>
+      <figure class="g-wide"><button class="shot" data-cap="Tünel kesiti içinde vagon"><img src="metro-on-3-4.jpg" alt="Tünel kesiti içindeki metro vagonunun ön üç çeyrek render'ı" width="1600" height="964" loading="lazy"></button><figcaption>Tünel kesiti içinde vagon</figcaption></figure>
+      <div class="grid">
+        <figure class="g-half"><button class="shot" data-cap="Yan görünüş"><img src="metro-yan-profil.jpg" alt="Metro vagonunun yan render'ı" width="1600" height="964" loading="lazy"></button><figcaption>Yan görünüş</figcaption></figure><figure class="g-half"><button class="shot" data-cap="Arka üç çeyrek"><img src="metro-arka-3-4.jpg" alt="Metro vagonunun arka üç çeyrek render'ı" width="1600" height="964" loading="lazy"></button><figcaption>Arka üç çeyrek</figcaption></figure><figure class="g-wide"><button class="shot" data-cap="Boji: tekerlekler ve yaylar"><img src="metro-boji.jpg" alt="Boji ve tekerleklerin yakın plan render'ı" width="1600" height="964" loading="lazy"></button><figcaption>Boji: tekerlekler ve yaylar</figcaption></figure>
+      </div>
+    </section>
+  </div>
+  <section class="about" id="hakkimda" aria-labelledby="h-about">
+    <div class="wrap">
+      <h2 id="h-about">Hakkımda</h2>
+      <div class="cols">
+        <div>
+          <p>Taşıt ve ürün tasarımıyla ilgilenen bir tasarım mühendisiyim. Bu portfolyodaki modelleri Autodesk Fusion'da, gerçek ölçüler ve gerçek malzemelerle hazırladım; renderları Fusion'ın render ortamında aynı stüdyo ışığıyla aldım.</p>
+          <h3 class="kp-h">Çalıştığım projeler</h3>
+          <ul class="kp">
+            <li>Mersin–Adana–Osmaniye–Gaziantep Hızlı Tren Hattı</li>
+            <li>Adapazarı–Serdivan Tramvay Hattı</li>
+            <li>Natoyolu–Dikimevi Metro Hattı</li>
+            <li>TAIF Köprüsü</li>
+            <li>Dubai Hızlı Tren Deposu</li>
+            <li>Ürdün Deposu</li>
+            <li>Sohar Yolcu İstasyonu</li>
+            <li>Gyratory Tüneli</li>
+          </ul>
+          <p>Kullandığım araçlar: Autodesk Fusion (modelleme, render), AEC Pilot (yapay zekâ destekli modelleme).</p>
+        </div>
+        <div class="contact">
+          <a href="mailto:sarisoybenan@gmail.com">sarisoybenan@gmail.com</a>
+          <a href="https://www.linkedin.com/in/benan-sarisoy/">LinkedIn</a>
+          <a href="cv.pdf">CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Benan. Tüm modeller ve görseller bu portfolyo için hazırlandı.</div></footer>
+
+<dialog id="lb" aria-label="Büyük görsel">
+  <button type="button" id="lb-close">Kapat</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+  const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+  document.querySelectorAll('button.shot').forEach(b => b.addEventListener('click', () => {
+    const im = b.querySelector('img');
+    lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = b.dataset.cap || '';
+    lb.showModal();
+  }));
+  document.getElementById('lb-close').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+</script>
+</body>
+</html>
